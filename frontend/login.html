@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — FlipPlay</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="auth-split">
+    <aside class="auth-visual">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">F</span>
+        <span>FlipPlay</span>
+      </a>
+
+      <div class="auth-collage">
+        <div class="collage-tile tall">
+          <span class="featured-tag">Creative Hub</span>
+          <h2 class="display-serif" style="margin-top: 0.5rem; font-size: 1.5rem;">Simpan &amp; kurasi inspirasi visualmu.</h2>
+        </div>
+        <div class="collage-tile">
+          <span class="featured-tag">Explore</span>
+          <p style="font-weight: 700; margin-top: 0.35rem;">Anime &amp; Manga</p>
+        </div>
+        <div class="collage-tile sage">
+          <span class="featured-tag">Studio</span>
+          <p style="font-weight: 700; margin-top: 0.35rem;">Bagikan Karyamu</p>
+        </div>
+      </div>
+    </aside>
+
+    <main class="auth-form-side">
+      <section class="auth-card">
+        <h1 class="display-serif">Masuk ke FlipPlay</h1>
+        <p class="auth-subtitle">Login menggunakan akun user atau creator untuk melanjutkan.</p>
+
+        <div id="login-alert" class="hidden" role="alert"></div>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="contoh@flipplay.test" autocomplete="email">
+            <small id="error-email" class="field-error"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="password" name="password" placeholder="Masukkan password" autocomplete="current-password">
+              <button type="button" class="toggle-pw-btn" data-target="password">Tampilkan</button>
+            </div>
+            <small id="error-password" class="field-error"></small>
+          </div>
+
+          <button type="submit" id="login-submit-btn" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">Login</button>
+        </form>
+
+        <p class="auth-footer">
+          Belum punya akun? <a href="register.html">Daftar sekarang</a>
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/login.js"></script>
+  <script>
+    document.querySelectorAll('.toggle-pw-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const input = document.getElementById(btn.dataset.target);
+        if (!input) return;
+        const isPw = input.type === 'password';
+        input.type = isPw ? 'text' : 'password';
+        btn.textContent = isPw ? 'Sembunyikan' : 'Tampilkan';
+      });
+    });
+  </script>
+</body>
+</html>

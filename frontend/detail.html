@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Konten — FlipPlay</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="nav-left">
+        <a href="index.html" class="brand">
+          <span class="brand-mark">F</span>
+          <span>FlipPlay</span>
+        </a>
+        <nav class="nav-links">
+          <a href="index.html" class="nav-link">Explore</a>
+          <a href="collections.html" class="nav-link">Collections</a>
+          <a href="creator-studio.html" id="creator-studio-menu" class="nav-link hidden">Creator Studio</a>
+        </nav>
+      </div>
+
+      <div class="nav-right">
+        <span id="nav-user-info" class="nav-user hidden">
+          <span class="user-avatar" id="nav-user-avatar">U</span>
+          <span id="nav-user-name"></span>
+          <span id="nav-user-role" class="role-badge"></span>
+        </span>
+        <a href="login.html" id="nav-login-link" class="btn btn-secondary btn-sm">Login</a>
+        <a href="register.html" id="nav-register-link" class="btn btn-pastel btn-sm">Daftar</a>
+        <button type="button" id="nav-logout-btn" class="btn btn-secondary btn-sm hidden">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <a href="index.html" class="detail-back">&larr; Kembali ke Explore</a>
+
+    <div id="detail-alert" class="hidden" role="alert"></div>
+
+    <div id="detail-status" class="status-bar">
+      <span class="spinner" aria-hidden="true"></span>
+      <span>Memuat detail konten...</span>
+    </div>
+
+    <section id="detail-container" class="hidden"></section>
+
+    <section id="related-section" class="hidden" style="margin-top: 3rem;">
+      <h2 style="margin-bottom: 1.25rem; font-size: 1.35rem;">Inspirasi Serupa</h2>
+      <div id="related-grid" class="masonry-grid"></div>
+    </section>
+  </main>
+
+  <!-- Save to Collection Modal -->
+  <div id="save-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="save-modal-backdrop"></div>
+    <div class="modal-content">
+      <button type="button" id="save-modal-close" class="modal-close" aria-label="Tutup">&times;</button>
+      <h2 style="margin-bottom: 0.35rem;">Simpan ke Koleksi</h2>
+      <p id="save-modal-subtitle" style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.25rem;"></p>
+      <div id="save-collection-list" style="display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="margin-top: 1.25rem; text-align: right;">
+        <a href="collections.html" class="btn btn-secondary btn-sm">Kelola Koleksi</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    FlipPlay &mdash; Creative Discovery Platform
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/detail.js"></script>
+</body>
+</html>
